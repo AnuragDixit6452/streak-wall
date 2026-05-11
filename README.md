@@ -6,7 +6,10 @@ A full-stack daily habit tracker with animated progress rings, weekly streak vis
 
 ## Screenshots
 
-> Add screenshots of the Dashboard, Account, and Create Task screens here.
+> <img width="434" height="896" alt="image" src="https://github.com/user-attachments/assets/b03488c7-ef77-49cd-810a-c3eb1e4fced1" />
+> <img width="435" height="896" alt="image" src="https://github.com/user-attachments/assets/cfbc0b23-74bb-4092-a354-dc9ace811d41" />
+
+
 
 ---
 
