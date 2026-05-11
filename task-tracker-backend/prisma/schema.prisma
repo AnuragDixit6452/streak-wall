@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  tasks     Task[]
+  dailyLogs DailyLog[]
+
+  @@index([email])
+}
+
+model Task {
+  id        String     @id @default(cuid())
+  userId    String
+  title     String
+  color     String     // Hex code e.g. "#FF5733"
+  date      String     @default("") // YYYY-MM-DD — the day this task belongs to
+  priority  String     @default("medium") // low | medium | high
+  category  String     @default("other")  // physical | mental | work | other
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyLogs DailyLog[]
+
+  @@index([userId])
+  @@index([userId, date])
+}
+
+model DailyLog {
+  id          String   @id @default(cuid())
+  taskId      String
+  userId      String
+  date        String   // ISO date string: "YYYY-MM-DD"
+  isCompleted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, date])
+  @@index([userId])
+  @@index([userId, date])
+}

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npx prisma *)",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(node -e 'const {PrismaClient} = require\\('\\\\''@prisma/client'\\\\''\\); const c = new PrismaClient\\(\\); console.log\\(Object.keys\\(c._engineConfig?.activeProvider ? c : c\\).filter\\(k=>!k.startsWith\\('\\\\''_'\\\\''\\)\\)\\); c.$disconnect\\(\\);')"
+    ]
+  }
+}

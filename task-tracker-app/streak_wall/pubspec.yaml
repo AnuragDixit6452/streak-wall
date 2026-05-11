@@ -1,0 +1,36 @@
+name: streak_wall
+description: "StreakWall — daily habit tracker with streak wallpaper generation."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # GraphQL client + Flutter widgets
+  graphql_flutter: ^5.2.0
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Encrypted JWT persistence (Keychain on iOS, Keystore on Android)
+  flutter_secure_storage: ^9.2.2
+
+  # Date formatting
+  intl: ^0.19.0
+
+  # Urbanist / Inter font via Google Fonts
+  google_fonts: ^6.2.1
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
